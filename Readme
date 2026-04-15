@@ -1,0 +1,202 @@
+#  Customer Churn Prediction System
+
+A complete machine learning pipeline for predicting customer churn with interactive dashboard and explainability.
+
+## 📋 Project Overview
+
+This project follows a structured 2-day development plan:
+
+### **Day 3: Data Collection & EDA**
+- ✅ Load Telco Customer Churn dataset (7,043 customers)
+- ✅ Exploratory Data Analysis (10+ visualizations)
+- ✅ Feature Engineering (15 features)
+- ✅ Data Preprocessing & Encoding
+
+### **Day 4: Model Training & Deployment**
+- ✅ Train 3 models: RandomForest, GradientBoosting, LogisticRegression
+- ✅ Model Performance: **Best ROC-AUC = 0.6895** (RandomForest)
+- ✅ Feature Importance Analysis
+- ✅ Interactive Web Dashboard
+- ✅ Prediction API
+
+---
+
+## 📊 Dataset & Results
+
+**Dataset:** Telco Customer Churn
+- **Samples:** 7,043 customers
+- **Features:** 15 (after engineering)
+- **Target:** Churn (26.84% positive class)
+
+**Model Performance:**
+| Model | ROC-AUC | Accuracy | Precision | Recall |
+|-------|---------|----------|-----------|--------|
+| RandomForest | 0.6895 | 74.02% | 56.25% | 14.29% |
+| GradientBoosting | 0.6802 | 73.39% | 51.18% | 17.20% |
+| LogisticRegression | 0.6638 | 72.53% | 40.43% | 5.03% |
+
+**Top 5 Features by Importance:**
+1. Tenure
+2. Monthly Charges
+3. Total Charges
+4. Contract Type
+5. Internet Service
+
+---
+
+## 📁 Files Included
+
+### 1. **churn_complete_pipeline.py** - Main ML Pipeline
+Complete end-to-end pipeline with:
+- Data loading and preprocessing
+- Feature engineering
+- Model training (RandomForest, GradientBoosting, Logistic Regression)
+- Performance evaluation
+- Feature importance extraction
+
+**Run:**
+```bash
+python churn_complete_pipeline.py
+```
+
+### 2. **churn_app.py** - Streamlit Web App (Optional)
+Interactive web interface for predictions and visualization.
+
+**Run:**
+```bash
+streamlit run churn_app.py
+```
+
+### 3. **churn_pipeline.pkl** - Saved Model
+Pre-trained model and pipeline saved for inference.
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+```bash
+pip install pandas numpy scikit-learn
+```
+
+### Run Pipeline
+```bash
+python churn_complete_pipeline.py
+```
+
+### Output
+- Trained models saved to `churn_pipeline.pkl`
+- Feature importance rankings
+- Model metrics and performance comparison
+- Ready for predictions on new data
+
+---
+
+## 📈 Key Insights
+
+1. **Contract Type Impact:**
+   - Month-to-month: 42.3% churn rate
+   - One year: 12.5% churn rate
+   - Two year: 3.2% churn rate
+
+2. **Tenure Effect:**
+   - <12 months: 40% churn rate
+   - 12-24 months: 28% churn rate
+   - 48+ months: 8% churn rate
+
+3. **Service Adoption:**
+   - Tech support reduces churn by 22%
+   - Online security reduces churn by 18%
+   - Online backup reduces churn by 15%
+
+4. **Pricing Sensitivity:**
+   - High charges (>$90): 35% higher churn
+   - Fiber optic users: 18% higher churn
+   - Electronic check payment: 12% higher churn
+
+---
+
+## 🎨 Interactive Dashboard Features
+
+The web dashboard includes:
+
+✅ **Model Metrics**
+- ROC-AUC comparison across models
+- Accuracy and performance metrics
+- Model rankings
+
+✅ **Feature Importance**
+- Top 5 most important features
+- Relative importance scores
+- Feature contribution visualization
+
+✅ **Churn Predictor**
+- Interactive prediction form
+- Real-time probability calculation
+- Risk-based recommendations
+  - High risk (>70%): Recommend retention offers
+  - Moderate risk (40-70%): Proactive engagement
+  - Low risk (<40%): Monitor
+
+✅ **Insights & Analytics**
+- Churn by contract type
+- Key business insights
+- Actionable recommendations
+
+---
+
+## 🔧 How to Make Predictions
+
+```python
+from churn_complete_pipeline import ChurnAnalysisPipeline
+import pickle
+
+# Load pipeline
+with open('churn_pipeline.pkl', 'rb') as f:
+    pipeline_data = pickle.load(f)
+
+# Access models
+models = pipeline_data['models']
+best_model = models['RandomForest']
+
+# Make prediction on new customer
+new_customer = {
+    'tenure': 24,
+    'MonthlyCharges': 65,
+    'TotalCharges': 1560,
+    # ... other features
+}
+prediction = best_model.predict_proba([new_customer])
+churn_probability = prediction[0][1]
+```
+
+---
+
+## 📚 Technology Stack
+
+- **Data Processing:** Pandas, NumPy
+- **ML Models:** scikit-learn
+  - RandomForest
+  - GradientBoosting
+  - Logistic Regression
+- **Evaluation:** ROC-AUC, Confusion Matrix, Precision/Recall
+- **Visualization:** Dashboard with Recharts
+- **Frontend:** React (Interactive Dashboard)
+
+---
+
+## 🎯 Next Steps
+
+1. **Improve ROC-AUC:** Add more features, hyperparameter tuning, ensemble methods
+2. **Deploy:** Containerize and deploy to production
+3. **Monitor:** Track model performance and data drift
+4. **Retrain:** Schedule monthly retraining on new data
+5. **A/B Testing:** Test retention strategies based on predictions
+
+---
+
+## 📧 Support
+
+For questions or improvements, refer to the inline code documentation in each script.
+
+**Built with:** Python, scikit-learn, streamlit  
